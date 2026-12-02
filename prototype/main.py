@@ -1,80 +1,10 @@
-from clases import Producto, Inventario
-
-
-def mostrar_menu():
-    print("""
-=================================
-      SISTEMA DE INVENTARIO
-=================================
-1. Agregar producto
-2. Buscar producto
-3. Modificar precio
-4. Aumentar existencias
-5. Eliminar producto
-6. Mostrar todos los productos
-7. Mostrar productos con stock bajo
-8. Realizar venta
-9. Mostrar historial de ventas
-10. Mostrar reportes
-0. Salir\n
-          """)
-
-
-def mostrar_submenu_buscar():
-    print("""
-====== BUSCAR PRODUCTO ======
-
-1. Buscar por código
-2. Buscar por categoría
-0. Volver al menú principal\n
-          """)
-
-
-def mostrar_submenu_reportes():
-    print("""
-========== REPORTES ==========
-
-1. Valor total del inventario
-2. Ingresos totales por ventas
-3. Producto(s) con mayor stock
-4. Producto(s) con menor stock
-5. Producto(s) con mayor utilidad
-0. Volver al menú principal\n
-          """)
+from datos_prueba import crear_inventario_prueba
+from interfaz import mostrar_menu, mostrar_submenu_buscar, mostrar_submenu_reportes
+from clases import Producto
 
 
 def main():
-    inventario = Inventario()
-
-    # Objetos de prueba
-    inventario.agregar_producto(
-        Producto("001", "Bolsa de basura pequeña", "Bolsas", 800, 1200, 50)
-    )
-    inventario.agregar_producto(
-        Producto("002", "Bolsa de basura mediana", "Bolsas", 1200, 1800, 35)
-    )
-    inventario.agregar_producto(
-        Producto("003", "Bolsa de basura grande", "Bolsas", 1800, 2500, 20)
-    )
-    inventario.agregar_producto(
-        Producto("004", "Desinfectante multiusos", "Limpieza", 1500, 2200, 40)
-    )
-    inventario.agregar_producto(
-        Producto("005", "Cloro 1 litro", "Limpieza", 900, 1400, 60)
-    )
-    inventario.agregar_producto(
-        Producto("006", "Detergente en polvo", "Limpieza", 2100, 2900, 15)
-    )
-    inventario.agregar_producto(
-        Producto("007", "Jabón líquido", "Limpieza", 2500, 3500, 8)
-    )
-    inventario.agregar_producto(
-        Producto("008", "Esponja multiusos", "Accesorios", 300, 600, 100)
-    )
-    inventario.agregar_producto(
-        Producto("009", "Guantes de limpieza", "Accesorios", 700, 1100, 5)
-    )
-    inventario.agregar_producto(Producto("010", "Escoba", "Accesorios", 2500, 3800, 0))
+    inventario = crear_inventario_prueba()
 
     while True:
         mostrar_menu()
@@ -122,7 +52,7 @@ def main():
                                     "El código ingresado no corresponde a ningún producto en el inventario."
                                 )
                             else:
-                                print(f"El código ingresado corresponde a: ")
+                                print("El código ingresado corresponde a: ")
                                 producto.mostrar_informacion()
 
                         elif opcion_submenu == 2:
@@ -141,7 +71,7 @@ def main():
                                     producto.mostrar_informacion()
 
                         elif opcion_submenu == 0:
-                            print(f"Volviendo al menú principal...")
+                            print("Volviendo al menú principal...")
                             break
 
                         else:
@@ -282,7 +212,7 @@ def main():
                             )
 
                         elif opcion_submenu == 3:
-                            print(f"Producto(s) con mayor stock: \n")
+                            print("Producto(s) con mayor stock: \n")
                             productos = inventario.producto_mayor_stock()
                             if productos != []:
                                 for producto in productos:
@@ -291,7 +221,7 @@ def main():
                                 print("No hay productos registrados.")
 
                         elif opcion_submenu == 4:
-                            print(f"Producto(s) con menor stock: \n")
+                            print("Producto(s) con menor stock: \n")
                             productos = inventario.producto_menor_stock()
                             if productos != []:
                                 for producto in productos:
@@ -300,7 +230,7 @@ def main():
                                 print("No hay productos registrados.")
 
                         elif opcion_submenu == 5:
-                            print(f"Producto(s) con mayor utilidad: \n")
+                            print("Producto(s) con mayor utilidad: \n")
                             productos = inventario.producto_mayor_utilidad()
                             if productos != []:
                                 for producto in productos:
@@ -337,4 +267,3 @@ def main():
 
 
 main()
-
