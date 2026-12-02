@@ -65,7 +65,7 @@ class Inventario:
         return False
 
     def mostrar_productos(self):
-        informacion=[]
+        informacion = []
         for producto in self.productos:
             informacion.append(producto.mostrar_informacion())
         return informacion
