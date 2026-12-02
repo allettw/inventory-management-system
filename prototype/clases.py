@@ -8,30 +8,32 @@ class Producto:
         self.cantidad = cantidad
 
     def mostrar_informacion(self):
-        print(
-            f"INFORMACIÓN DEL PRODUCTO\nCódigo: {self.codigo}\nNombre: {self.nombre}\nCategoria: {self.categoria}\nCosto: ₡{self.costo}\nPrecio: ₡{self.precio}\nCantidad: {self.cantidad}\n"
-        )
+        return {
+            "codigo": self.codigo,
+            "nombre": self.nombre,
+            "categoria": self.categoria,
+            "costo": self.costo,
+            "precio": self.precio,
+            "cantidad": self.cantidad,
+        }
 
     def actualizar_precio(self, nuevo_precio):
         if nuevo_precio >= 0:
             self.precio = nuevo_precio
-            print(f"Precio actualizado correctamente, nuevo precio: {self.precio}")
-        else:
-            print("Debe ingresar una cantidad mayor a cero.")
+            return True
+        return False
 
     def aumentar_stock(self, cantidad):
         if cantidad > 0:
             self.cantidad += cantidad
-            print(f"Stock actualizado: {self.cantidad}")
-        else:
-            print("Debe ingresar una cantidad mayor a cero.")
+            return True
+        return False
 
     def disminuir_stock(self, cantidad):
         if cantidad > 0 and cantidad <= self.cantidad:
             self.cantidad -= cantidad
-            print(f"Stock actualizado: {self.cantidad}")
-        else:
-            print("Debe ingresar una cantidad mayor a cero.")
+            return True
+        return False
 
     def calcular_utilidad(self):
         utilidad = self.precio - self.costo
@@ -46,9 +48,8 @@ class Inventario:
     def agregar_producto(self, producto):
         if not self.buscar_producto(producto.codigo):
             self.productos.append(producto)
-            print(f"Producto {producto.nombre} agregado exitosamente.")
-        else:
-            print(f"El producto {producto.nombre} ya se encuenta en el inventario.")
+            return True
+        return False
 
     def buscar_producto(self, codigo):
         for producto in self.productos:
@@ -58,18 +59,16 @@ class Inventario:
 
     def eliminar_producto(self, codigo):
         producto = self.buscar_producto(codigo)
-        if producto != None:
+        if producto is not None:
             self.productos.remove(producto)
-            print(f"Producto eliminado exitosamente.")
-        else:
-            print(f"El producto no se encuentra en el inventario.")
+            return True
+        return False
 
     def mostrar_productos(self):
-        if self.productos != []:
-            for producto in self.productos:
-                producto.mostrar_informacion()
-        else:
-            print("El inventario está vacío.")
+        informacion=[]
+        for producto in self.productos:
+            informacion.append(producto.mostrar_informacion())
+        return informacion
 
     def buscar_por_categoria(self, categoria):
         productos_categoria = []
@@ -94,39 +93,23 @@ class Inventario:
 
     def vender_producto(self, codigo, cantidad):
         producto = self.buscar_producto(codigo)
-        if producto != None:
+        if producto is not None:
             if cantidad > 0 and cantidad <= producto.cantidad:
-                producto.disminuir_stock(cantidad)
-                total_venta = producto.precio * cantidad
-                self.historial_ventas.append(
-                    {
+                if producto.disminuir_stock(cantidad):
+                    total_venta = producto.precio * cantidad
+                    reporte_venta = {
                         "codigo": producto.codigo,
                         "nombre": producto.nombre,
                         "cantidad": cantidad,
                         "precio": producto.precio,
                         "total": total_venta,
                     }
-                )
-                print(
-                    f"\nVENTA REALIZADA\nProducto: {producto.nombre}\nCantidad vendida: {cantidad}\nPrecio unitario: {producto.precio}\nTotal de venta: {total_venta}"
-                )
-            else:
-                print(
-                    "La cantidad ingresada debe ser mayor a cero y no puede ser mayor al stock disponible."
-                )
-        else:
-            print("El producto solicitado no se encuentra en el inventario.")
+                    self.historial_ventas.append(reporte_venta)
+                    return reporte_venta
+        return None
 
     def mostrar_historial(self):
-        if self.historial_ventas != []:
-            print("\nHISTORIAL DE VENTAS\n")
-            for i in range(len(self.historial_ventas)):
-                venta = self.historial_ventas[i]
-                print(
-                    f"{i + 1}.\nCodigo: {venta['codigo']}\nNombre: {venta['nombre']}\nCantidad: {venta['cantidad']}\nPrecio: {venta['precio']}\nTotal: {venta['total']}\n"
-                )
-        else:
-            print("No se han realizado ventas")
+        return self.historial_ventas
 
     def calcular_ingresos_totales(self):
         ingresos_totales = 0
@@ -175,4 +158,3 @@ class Inventario:
 
     def total_productos(self):
         return len(self.productos)
-
