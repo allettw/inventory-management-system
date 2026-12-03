@@ -44,3 +44,59 @@ def mostrar_informacion_producto(info_producto):
     print(f"""
           Código: {info_producto["codigo"]} | Nombre: {info_producto["nombre"]} | Categoria {info_producto["categoria"]} | Costo: {info_producto["costo"]} | Precio: {info_producto["precio"]} | Cantidad: {info_producto["cantidad"]}
           """)
+
+
+def mostrar_lista_productos(productos):
+    for producto in productos:
+        mostrar_informacion_producto(producto)
+
+
+def mostrar_historial_ventas(historial):
+    if historial:
+        for i, venta in enumerate(historial, start=1):
+            print(f"""
+                {i}.
+                Código: {venta["codigo"]}
+                Nombre: {venta["nombre"]}
+                Cantidad: {venta["cantidad"]}
+                Precio: {venta["precio"]}
+                Total: {venta["total"]}
+                """)
+    else:
+        print("No hay ventas registradas")
+
+
+def solicitar_datos_producto():
+    nombre = input("Ingrese el nombre del producto: ")
+    categoria = input("Ingrese la categoria del producto: ")
+    costo = input("Ingrese el costo del producto: ")
+    precio = input("Ingrese el precio del producto: ")
+    cantidad = input("Ingrese la cantidad del producto: ")
+    return {
+        "nombre": nombre,
+        "categoria": categoria,
+        "costo": costo,
+        "precio": precio,
+        "cantidad": cantidad,
+    }
+
+
+def solicitar_datos_venta():
+    codigo = input("Ingrese el código del producto que desea vender: ")
+    cantidad_venta = input("Ingrese la cantidad a vender: ")
+    return {"codigo": codigo, "cantidad": cantidad_venta}
+
+
+def solicitar_dato_busqueda(opcion_submenu):
+    if opcion_submenu == 1:
+        codigo = input("Ingrese el código del producto que desea buscar: ")
+        return {"criterio": "codigo", "valor": codigo}
+    elif opcion_submenu == 2:
+        categoria = input("Ingrese la categoria que desea buscar: ")
+        return {"criterio": "categoria", "valor": categoria}
+
+
+def solicitar_datos_precio():
+    codigo = input("Ingrese el código del producto: ")
+    precio_nuevo = input("Ingrese el nuevo precio del producto: ")
+    return {"codigo": codigo, "precio": precio_nuevo}
