@@ -40,9 +40,13 @@ def mostrar_submenu_reportes():
           """)
 
 
+def solicitar_opcion_menu():
+    return input("Ingrese el número de la opción que desea seleccionar: ")
+
+
 def mostrar_informacion_producto(info_producto):
     print(f"""
-          Código: {info_producto["codigo"]} | Nombre: {info_producto["nombre"]} | Categoria {info_producto["categoria"]} | Costo: {info_producto["costo"]} | Precio: {info_producto["precio"]} | Cantidad: {info_producto["cantidad"]}
+          Código: {info_producto["codigo"]} | Nombre: {info_producto["nombre"]} | Categoría: {info_producto["categoria"]} | Costo: {info_producto["costo"]} | Precio: {info_producto["precio"]} | Cantidad: {info_producto["cantidad"]}
           """)
 
 
@@ -88,10 +92,10 @@ def solicitar_datos_venta():
 
 
 def solicitar_dato_busqueda(opcion_submenu):
-    if opcion_submenu == 1:
+    if opcion_submenu == "1":
         codigo = input("Ingrese el código del producto que desea buscar: ")
         return {"criterio": "codigo", "valor": codigo}
-    elif opcion_submenu == 2:
+    elif opcion_submenu == "2":
         categoria = input("Ingrese la categoria que desea buscar: ")
         return {"criterio": "categoria", "valor": categoria}
 
@@ -100,3 +104,31 @@ def solicitar_datos_precio():
     codigo = input("Ingrese el código del producto: ")
     precio_nuevo = input("Ingrese el nuevo precio del producto: ")
     return {"codigo": codigo, "precio": precio_nuevo}
+
+
+def solicitar_datos_stock():
+    codigo = input("Ingrese el código del producto: ")
+    cantidad = input("Ingrese la cantidad a aumentar del producto: ")
+    return {"codigo": codigo, "cantidad": cantidad}
+
+
+def solicitar_codigo_eliminar():
+    codigo = input("Ingrese el código del producto: ")
+    return codigo
+
+
+def solicitar_confirmacion():
+    confirmacion = input(
+        "Ingrese 'S' si desea confirmar la eliminación del producto, 'N' en caso contrario: "
+    )
+    confirmacion = confirmacion.strip().upper()
+    if confirmacion == "S":
+        return True
+    elif confirmacion == "N":
+        return False
+    return None
+
+
+def solicitar_limite_stock():
+    limite = input("Ingrese el límite de stock: ")
+    return limite
