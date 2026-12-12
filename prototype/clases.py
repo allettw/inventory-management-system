@@ -44,11 +44,21 @@ class Inventario:
     def __init__(self):
         self.productos = []
         self.historial_ventas = []
+        self._ultimo_codigo = 0
 
     def agregar_producto(self, producto):
-        if not self.buscar_producto(producto.codigo):
-            self.productos.append(producto)
-            return True
+        if isinstance(producto, Producto):
+            if (
+                isinstance(producto.codigo, str)
+                and producto.codigo.isdigit()
+                and int(producto.codigo) > 0
+            ):
+                if producto.codigo == str(int(producto.codigo)).zfill(3):
+                    if not self.buscar_producto(producto.codigo):
+                        self.productos.append(producto)
+                        if int(producto.codigo) > self._ultimo_codigo:
+                            self._ultimo_codigo = int(producto.codigo)
+                        return True
         return False
 
     def buscar_producto(self, codigo):
