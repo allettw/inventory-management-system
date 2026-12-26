@@ -1,4 +1,3 @@
-
 from datos_prueba import crear_inventario_prueba
 from interfaz import (
     mostrar_menu,
@@ -17,7 +16,10 @@ from interfaz import (
     solicitar_confirmacion,
     solicitar_limite_stock,
 )
-from acciones import agregar_producto
+from acciones import (
+    agregar_producto,
+    modificar_precio,
+)
 
 
 def mostrar_producto(producto):
@@ -26,9 +28,7 @@ def mostrar_producto(producto):
 
 
 def mostrar_productos(inventario, productos):
-    informacion_productos = [
-        producto.mostrar_informacion() for producto in productos
-    ]
+    informacion_productos = [producto.mostrar_informacion() for producto in productos]
 
     if informacion_productos:
         mostrar_lista_productos(informacion_productos)
@@ -91,9 +91,7 @@ def main():
 
                             elif datos_busqueda["criterio"] == "categoria":
                                 categoria = datos_busqueda["valor"]
-                                productos = inventario.buscar_por_categoria(
-                                    categoria
-                                )
+                                productos = inventario.buscar_por_categoria(categoria)
 
                                 if productos:
                                     print(
@@ -111,41 +109,15 @@ def main():
                             print("La opción ingresada no es válida.")
 
                     except ValueError:
-                        print(
-                            "Debe ingresar únicamente el número de la opción."
-                        )
+                        print("Debe ingresar únicamente el número de la opción.")
 
             elif opcion == 3:
-                datos = solicitar_datos_precio()
+                datos_precio = solicitar_datos_precio()
+                resultado = modificar_precio(inventario, datos_precio)
 
-                codigo = datos["codigo"]
-
-                try:
-                    nuevo_precio = float(datos["precio"])
-
-                    if nuevo_precio < 0:
-                        raise ValueError
-
-                    producto = inventario.buscar_producto(codigo)
-
-                    if producto is None:
-                        print(
-                            "El código ingresado no corresponde "
-                            "a ningún producto del inventario."
-                        )
-
-                    elif producto.actualizar_precio(nuevo_precio):
-                        print("Precio actualizado correctamente.")
-                        mostrar_producto(producto)
-
-                    else:
-                        print("No se pudo actualizar el precio.")
-
-                except (ValueError, TypeError):
-                    print(
-                        "Debe ingresar un precio numérico válido "
-                        "y no negativo."
-                    )
+                print(resultado["mensaje"])
+                if resultado["exito"]:
+                    print(f"Precio nuevo: {resultado['precio']}")
 
             elif opcion == 4:
                 datos = solicitar_datos_stock()
@@ -253,10 +225,7 @@ def main():
                     if cantidad <= 0:
                         raise ValueError
 
-                    resultado = inventario.vender_producto(
-                        codigo,
-                        cantidad
-                    )
+                    resultado = inventario.vender_producto(codigo, cantidad)
 
                     if resultado is None:
                         producto = inventario.buscar_producto(codigo)
@@ -304,15 +273,11 @@ def main():
 
                         elif opcion_submenu == 1:
                             valor = inventario.calcular_valor_inventario()
-                            print(
-                                f"Valor total del inventario: ₡{valor}"
-                            )
+                            print(f"Valor total del inventario: ₡{valor}")
 
                         elif opcion_submenu == 2:
                             ingresos = inventario.calcular_ingresos_totales()
-                            print(
-                                f"Ingresos totales por ventas: ₡{ingresos}"
-                            )
+                            print(f"Ingresos totales por ventas: ₡{ingresos}")
 
                         elif opcion_submenu == 3:
                             productos = inventario.producto_mayor_stock()
@@ -340,10 +305,7 @@ def main():
 
                                 for producto in productos:
                                     mostrar_producto(producto)
-                                    print(
-                                        f"Utilidad: "
-                                        f"₡{producto.calcular_utilidad()}"
-                                    )
+                                    print(f"Utilidad: ₡{producto.calcular_utilidad()}")
                             else:
                                 print("No hay productos registrados.")
 
@@ -351,28 +313,20 @@ def main():
                             print("La opción ingresada no es válida.")
 
                     except ValueError:
-                        print(
-                            "Debe ingresar únicamente el número "
-                            "de la opción."
-                        )
+                        print("Debe ingresar únicamente el número de la opción.")
 
             elif opcion == 0:
                 print("Saliendo del sistema...")
                 break
 
             else:
-                print(
-                    "El número ingresado no corresponde "
-                    "a ninguna opción válida."
-                )
+                print("El número ingresado no corresponde a ninguna opción válida.")
 
         except (ValueError, TypeError):
             print(
-                "Debe ingresar únicamente el número "
-                "de la opción que desea seleccionar."
+                "Debe ingresar únicamente el número de la opción que desea seleccionar."
             )
 
 
 if __name__ == "__main__":
     main()
-

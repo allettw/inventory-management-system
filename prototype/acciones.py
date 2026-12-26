@@ -102,3 +102,156 @@ def agregar_producto(inventario, datos_producto):
         "mensaje": "No se pudo registrar el producto.",
         "codigo": None,
     }
+
+
+def modificar_precio(inventario, datos_precio):
+    if not isinstance(datos_precio, dict):
+        return {
+            "exito": False,
+            "mensaje": "Los datos ingresados tienen un formato inválido.",
+            "codigo": None,
+            "precio": None,
+        }
+    claves_obligatorias = {"codigo", "precio"}
+    claves_recibidas = set(datos_precio)
+    if not claves_obligatorias.issubset(claves_recibidas):
+        return {
+            "exito": False,
+            "mensaje": "No se cuenta con todos los datos necesarios para actualizar el precio del producto.",
+            "codigo": None,
+            "precio": None,
+        }
+    if not isinstance(datos_precio["codigo"], str):
+        return {
+            "exito": False,
+            "mensaje": "El código debe ser una cadena de texto.",
+            "codigo": None,
+            "precio": None,
+        }
+    if not datos_precio["codigo"].strip():
+        return {
+            "exito": False,
+            "mensaje": "El código del producto no puede estar vacío.",
+            "codigo": None,
+            "precio": None,
+        }
+
+    codigo = datos_precio["codigo"].strip()
+    try:
+        precio = float(datos_precio["precio"])
+    except (ValueError, TypeError):
+        return {
+            "exito": False,
+            "mensaje": "El nuevo precio debe ser un número válido.",
+            "codigo": None,
+            "precio": None,
+        }
+    if precio < 0:
+        return {
+            "exito": False,
+            "mensaje": "El nuevo precio no puede ser un número negativo.",
+            "codigo": None,
+            "precio": None,
+        }
+
+    producto = inventario.buscar_producto(codigo)
+    if producto is not None:
+        if producto.actualizar_precio(precio):
+            return {
+                "exito": True,
+                "mensaje": "Precio actualizado correctamente.",
+                "codigo": codigo,
+                "precio": precio,
+            }
+        else:
+            return {
+                "exito": False,
+                "mensaje": "No se pudo actualizar el precio del producto.",
+                "codigo": None,
+                "precio": None,
+            }
+    else:
+        return {
+            "exito": False,
+            "mensaje": "El producto solicitado no existe.",
+            "codigo": None,
+            "precio": None,
+        }
+
+
+def aumentar_stock(inventario, datos_stock):
+    if not isinstance(datos_stock, dict):
+        return {
+            "exito": False,
+            "mensaje": "Los datos ingresados tienen un formato inválido.",
+            "codigo": None,
+            "stock": None,
+        }
+
+    claves_obligatorias = {"codigo", "cantidad"}
+    claves_recibidas = set(datos_stock)
+    if not claves_obligatorias.issubset(claves_recibidas):
+        return {
+            "exito": False,
+            "mensaje": "No se cuenta con todos los datos necesarios para aumentar el stock del producto.",
+            "codigo": None,
+            "stock": None,
+        }
+
+    if not isinstance(datos_stock["codigo"], str):
+        return {
+            "exito": False,
+            "mensaje": "El código debe ser una cadena de texto.",
+            "codigo": None,
+            "stock": None,
+        }
+    if not datos_stock["codigo"].strip():
+        return {
+            "exito": False,
+            "mensaje": "El código del producto no puede estar vacío.",
+            "codigo": None,
+            "stock": None,
+        }
+    codigo = datos_stock["codigo"].strip()
+
+    try:
+        cantidad = int(datos_stock["cantidad"])
+    except (ValueError, TypeError):
+        return {
+            "exito": False,
+            "mensaje": "La cantidad a aumentar debe ser un número válido.",
+            "codigo": None,
+            "stock": None,
+        }
+    if cantidad <= 0:
+        return {
+            "exito": False,
+            "mensaje": "La cantidad a aumentar debe ser un número positivo.",
+            "codigo": None,
+            "stock": None,
+        }
+
+    producto = inventario.buscar_producto(codigo)
+    if producto is not None:
+        if producto.aumentar_stock(cantidad):
+            return {
+                "exito": True,
+                "mensaje": "Stock actualizado exitosamente.",
+                "codigo": codigo,
+                "stock": producto.cantidad,
+            }
+        else:
+            return {
+                "exito": False,
+                "mensaje": "No se pudo actualizar el stock.",
+                "codigo": None,
+                "stock": None,
+            }
+    else:
+        return {
+            "exito": False,
+            "mensaje": "El producto solicitado no existe.",
+            "codigo": None,
+            "stock": None,
+        }
+
