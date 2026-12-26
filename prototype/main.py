@@ -1,3 +1,6 @@
+import re
+
+from clases import Producto
 from datos_prueba import crear_inventario_prueba
 from interfaz import (
     mostrar_menu,
@@ -16,10 +19,7 @@ from interfaz import (
     solicitar_confirmacion,
     solicitar_limite_stock,
 )
-from acciones import (
-    agregar_producto,
-    modificar_precio,
-)
+from acciones import agregar_producto, modificar_precio, aumentar_stock, buscar_producto
 
 
 def mostrar_producto(producto):
@@ -58,7 +58,6 @@ def main():
             elif opcion == 2:
                 while True:
                     mostrar_submenu_buscar()
-
                     try:
                         opcion_submenu = int(solicitar_opcion_menu())
 
@@ -71,45 +70,25 @@ def main():
                                 str(opcion_submenu)
                             )
 
-                            if datos_busqueda is None:
-                                print("No se proporcionaron datos de búsqueda.")
-                                continue
-
-                            if datos_busqueda["criterio"] == "codigo":
-                                producto = inventario.buscar_producto(
-                                    datos_busqueda["valor"]
-                                )
-
-                                if producto is None:
-                                    print(
-                                        "El código ingresado no corresponde "
-                                        "a ningún producto del inventario."
-                                    )
-                                else:
-                                    print("Producto encontrado:")
-                                    mostrar_producto(producto)
-
-                            elif datos_busqueda["criterio"] == "categoria":
-                                categoria = datos_busqueda["valor"]
-                                productos = inventario.buscar_por_categoria(categoria)
-
-                                if productos:
-                                    print(
-                                        f"Los productos de la categoría "
-                                        f"{categoria} son:"
-                                    )
-                                    mostrar_productos(inventario, productos)
-                                else:
-                                    print(
-                                        "No hay elementos de la categoría "
-                                        "buscada registrados en el inventario."
-                                    )
-
                         else:
                             print("La opción ingresada no es válida.")
+                            continue
 
                     except ValueError:
                         print("Debe ingresar únicamente el número de la opción.")
+                        continue
+
+                    resultado = buscar_producto(inventario, datos_busqueda)
+
+                    print(resultado["mensaje"])
+
+                    if resultado["exito"]:
+                        datos = resultado["resultado"]
+                        if isinstance(datos, Producto):
+                            mostrar_producto(datos)
+                        elif isinstance(datos, list):
+                            if datos:
+                                mostrar_productos(inventario, datos)
 
             elif opcion == 3:
                 datos_precio = solicitar_datos_precio()
@@ -120,36 +99,12 @@ def main():
                     print(f"Precio nuevo: {resultado['precio']}")
 
             elif opcion == 4:
-                datos = solicitar_datos_stock()
+                datos_stock = solicitar_datos_stock()
+                resultado = aumentar_stock(inventario, datos_stock)
 
-                codigo = datos["codigo"]
-
-                try:
-                    cantidad = int(datos["cantidad"])
-
-                    if cantidad <= 0:
-                        raise ValueError
-
-                    producto = inventario.buscar_producto(codigo)
-
-                    if producto is None:
-                        print(
-                            "El código ingresado no corresponde "
-                            "a ningún producto del inventario."
-                        )
-
-                    elif producto.aumentar_stock(cantidad):
-                        print("Existencias actualizadas correctamente.")
-                        mostrar_producto(producto)
-
-                    else:
-                        print("No se pudieron actualizar las existencias.")
-
-                except (ValueError, TypeError):
-                    print(
-                        "Debe ingresar una cantidad expresada "
-                        "en números enteros positivos."
-                    )
+                print(resultado["mensaje"])
+                if resultado["exito"]:
+                    print(f"Stock actualizado: {resultado['stock']}")
 
             elif opcion == 5:
                 codigo = solicitar_codigo_eliminar()

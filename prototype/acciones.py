@@ -255,3 +255,85 @@ def aumentar_stock(inventario, datos_stock):
             "stock": None,
         }
 
+
+def buscar_producto(inventario, datos_busqueda):
+    if not isinstance(datos_busqueda, dict):
+        return {
+            "exito": False,
+            "mensaje": "Los datos ingresados tienen un formato inválido.",
+            "resultado": None,
+        }
+
+    claves_obligatorias = {"criterio", "valor"}
+    claves_recibidas = set(datos_busqueda)
+    if not claves_obligatorias.issubset(claves_recibidas):
+        return {
+            "exito": False,
+            "mensaje": "No se cuenta con todos los datos necesarios para realizar la búsqueda.",
+            "resultado": None,
+        }
+
+    if not isinstance(datos_busqueda["criterio"], str):
+        return {
+            "exito": False,
+            "mensaje": "El criterio de búsqueda debe ser una cadena de texto.",
+            "resultado": None,
+        }
+    if not datos_busqueda["criterio"].strip():
+        return {
+            "exito": False,
+            "mensaje": "El criterio de búsqueda no puede estar vacío.",
+            "resultado": None,
+        }
+    criterio = datos_busqueda["criterio"].strip()
+
+    if not isinstance(datos_busqueda["valor"], str):
+        return {
+            "exito": False,
+            "mensaje": "El valor de búsqueda debe ser una cadena de texto.",
+            "resultado": None,
+        }
+    if not datos_busqueda["valor"].strip():
+        return {
+            "exito": False,
+            "mensaje": "El valor de búsqueda no puede estar vacío.",
+            "resultado": None,
+        }
+    valor = datos_busqueda["valor"].strip()
+
+    if criterio not in ("codigo", "categoria"):
+        return {
+            "exito": False,
+            "mensaje": "El criterio de búsqueda ingresado no es válido.",
+            "resultado": None,
+        }
+
+    if criterio == "codigo":
+        resultado = inventario.buscar_producto(valor)
+        if resultado is not None:
+            return {
+                "exito": True,
+                "mensaje": "Producto encontrado exitosamente.",
+                "resultado": resultado,
+            }
+        else:
+            return {
+                "exito": True,
+                "mensaje": "No existe producto que corresponda al código ingresado.",
+                "resultado": resultado,
+            }
+
+    elif criterio == "categoria":
+        resultado = inventario.buscar_por_categoria(valor)
+        if resultado:
+            return {
+                "exito": True,
+                "mensaje": "Productos encontrados exitosamente.",
+                "resultado": resultado,
+            }
+        else:
+            return {
+                "exito": True,
+                "mensaje": "No hay productos que correspondan a la categoría ingresada.",
+                "resultado": resultado,
+            }
