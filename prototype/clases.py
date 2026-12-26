@@ -83,7 +83,7 @@ class Inventario:
     def buscar_por_categoria(self, categoria):
         productos_categoria = []
         for producto in self.productos:
-            if producto.categoria == categoria:
+            if producto.categoria.casefold() == categoria.casefold():
                 productos_categoria.append(producto)
         return productos_categoria
 
@@ -168,3 +168,7 @@ class Inventario:
 
     def total_productos(self):
         return len(self.productos)
+
+    def generar_codigo_producto(self):
+        self._ultimo_codigo += 1
+        return str(self._ultimo_codigo).zfill(3)

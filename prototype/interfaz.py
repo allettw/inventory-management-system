@@ -46,7 +46,7 @@ def solicitar_opcion_menu():
 
 def mostrar_informacion_producto(info_producto):
     print(f"""
-          Código: {info_producto["codigo"]} | Nombre: {info_producto["nombre"]} | Categoría: {info_producto["categoria"]} | Costo: {info_producto["costo"]} | Precio: {info_producto["precio"]} | Cantidad: {info_producto["cantidad"]}
+Código: {info_producto["codigo"]} | Nombre: {info_producto["nombre"]} | Categoría: {info_producto["categoria"]} | Costo: {info_producto["costo"]} | Precio: {info_producto["precio"]} | Cantidad: {info_producto["cantidad"]}
           """)
 
 
@@ -59,12 +59,12 @@ def mostrar_historial_ventas(historial):
     if historial:
         for i, venta in enumerate(historial, start=1):
             print(f"""
-                {i}.
-                Código: {venta["codigo"]}
-                Nombre: {venta["nombre"]}
-                Cantidad: {venta["cantidad"]}
-                Precio: {venta["precio"]}
-                Total: {venta["total"]}
+{i}.
+Código: {venta["codigo"]}
+Nombre: {venta["nombre"]}
+Cantidad: {venta["cantidad"]}
+Precio: {venta["precio"]}
+Total: {venta["total"]}
                 """)
     else:
         print("No hay ventas registradas")
