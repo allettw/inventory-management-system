@@ -19,7 +19,14 @@ from interfaz import (
     solicitar_confirmacion,
     solicitar_limite_stock,
 )
-from acciones import agregar_producto, modificar_precio, aumentar_stock, buscar_producto
+from acciones import (
+    agregar_producto,
+    eliminar_producto,
+    modificar_precio,
+    aumentar_stock,
+    buscar_producto,
+    eliminar_producto,
+)
 
 
 def mostrar_producto(producto):
@@ -110,32 +117,25 @@ def main():
                 codigo = solicitar_codigo_eliminar()
                 producto = inventario.buscar_producto(codigo)
 
-                if producto is None:
-                    print(
-                        "El código ingresado no corresponde "
-                        "a ningún producto del inventario."
-                    )
-                    continue
+                if producto is not None:
+                    print("Producto seleccionado:")
+                    mostrar_producto(producto)
+                    while True:
+                        confirmacion = solicitar_confirmacion()
 
-                print("Producto seleccionado:")
-                mostrar_producto(producto)
+                        if confirmacion is True:
+                            resultado = eliminar_producto(inventario, codigo)
+                            print(resultado["mensaje"])
+                            break
 
-                while True:
-                    confirmacion = solicitar_confirmacion()
+                        elif confirmacion is False:
+                            print("Eliminación cancelada.")
+                            break
 
-                    if confirmacion is True:
-                        if inventario.eliminar_producto(codigo):
-                            print("Producto eliminado correctamente.")
                         else:
-                            print("No se pudo eliminar el producto.")
-                        break
-
-                    elif confirmacion is False:
-                        print("Eliminación cancelada.")
-                        break
-
-                    else:
-                        print("Respuesta inválida. Ingrese S o N.")
+                            print("Respuesta inválida. Ingrese S o N.")
+                else:
+                    print("El producto a eliminar no existe.")
 
             elif opcion == 6:
                 productos = inventario.mostrar_productos()

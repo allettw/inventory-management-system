@@ -337,3 +337,32 @@ def buscar_producto(inventario, datos_busqueda):
                 "mensaje": "No hay productos que correspondan a la categoría ingresada.",
                 "resultado": resultado,
             }
+
+
+def eliminar_producto(inventario, codigo):
+    if not isinstance(codigo, str):
+        return {
+            "exito": False,
+            "mensaje": "El código del producto debe ser una cadena de texto.",
+            "codigo": None,
+        }
+    if not codigo.strip():
+        return {
+            "exito": False,
+            "mensaje": "El código del producto no puede estar vacío.",
+            "codigo": None,
+        }
+
+    codigo = codigo.strip()
+    if inventario.eliminar_producto(codigo):
+        return {
+            "exito": True,
+            "mensaje": "Producto eliminado exitosamente.",
+            "codigo": codigo,
+        }
+    else:
+        return {
+            "exito": False,
+            "mensaje": "El código ingresado no corresponde a ningún producto del inventario.",
+            "codigo": None,
+        }
