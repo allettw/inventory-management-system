@@ -366,3 +366,50 @@ def eliminar_producto(inventario, codigo):
             "mensaje": "El código ingresado no corresponde a ningún producto del inventario.",
             "codigo": None,
         }
+
+
+def consultar_inventario(inventario):
+    productos = inventario.mostrar_productos()
+    if productos:
+        return {
+            "exito": True,
+            "mensaje": "Inventario consultado correctamente.",
+            "resultado": productos,
+        }
+    else:
+        return {
+            "exito": True,
+            "mensaje": "No hay productos registrados.",
+            "resultado": productos,
+        }
+
+
+def consultar_stock_bajo(inventario, limite):
+    try:
+        limite = int(limite)
+    except (ValueError, TypeError):
+        return {
+            "exito": False,
+            "mensaje": "El límite debe ser un número válido.",
+            "resultado": None,
+        }
+    if limite < 0:
+        return {
+            "exito": False,
+            "mensaje": "El límite no puede ser un número negativo.",
+            "resultado": None,
+        }
+    else:
+        productos = inventario.mostrar_stock_bajo(limite)
+        if productos:
+            return {
+                "exito": True,
+                "mensaje": "Consulta de stock bajo realizada correctamente.",
+                "resultado": productos,
+            }
+        else:
+            return {
+                "exito": True,
+                "mensaje": "No hay productos con un stock menor o igual al límite ingresado.",
+                "resultado": productos,
+            }

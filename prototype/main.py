@@ -25,7 +25,8 @@ from acciones import (
     modificar_precio,
     aumentar_stock,
     buscar_producto,
-    eliminar_producto,
+    consultar_inventario,
+    consultar_stock_bajo,
 )
 
 
@@ -138,37 +139,22 @@ def main():
                     print("El producto a eliminar no existe.")
 
             elif opcion == 6:
-                productos = inventario.mostrar_productos()
+                resultado = consultar_inventario(inventario)
 
-                if productos:
-                    print("\nINVENTARIO\n")
-                    mostrar_lista_productos(productos)
-                else:
-                    print("No hay productos registrados.")
+                print(resultado["mensaje"])
+                mostrar_lista_productos(resultado["resultado"])
 
             elif opcion == 7:
-                try:
-                    limite = int(solicitar_limite_stock())
+                limite = solicitar_limite_stock()
+                resultado = consultar_stock_bajo(inventario, limite)
 
-                    if limite < 0:
-                        raise ValueError
+                print(resultado["mensaje"])
 
-                    productos = inventario.mostrar_stock_bajo(limite)
-
-                    if productos:
-                        print(
-                            "\nPRODUCTOS CON EXISTENCIAS IGUALES "
-                            "O INFERIORES AL LÍMITE\n"
-                        )
-                        mostrar_productos(inventario, productos)
-                    else:
-                        print(
-                            "No hay productos con existencias menores "
-                            "o iguales al número ingresado."
-                        )
-
-                except (ValueError, TypeError):
-                    print("Debe ingresar un número entero no negativo.")
+                if resultado["exito"] and resultado["resultado"]:
+                    print(
+                        "\nPRODUCTOS CON EXISTENCIAS IGUALES O INFERIORES AL LÍMITE\n"
+                    )
+                    mostrar_productos(inventario, resultado["resultado"])
 
             elif opcion == 8:
                 datos_venta = solicitar_datos_venta()
