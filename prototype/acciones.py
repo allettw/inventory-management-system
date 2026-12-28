@@ -162,6 +162,14 @@ def modificar_precio(inventario, datos_precio):
         }
 
     codigo = datos_precio["codigo"].strip()
+
+    if isinstance(datos_precio["precio"], bool):
+        return {
+            "exito": False,
+            "mensaje": "El nuevo precio debe ser un número válido.",
+            "codigo": None,
+            "precio": None,
+        }
     try:
         precio = float(datos_precio["precio"])
     except (ValueError, TypeError):
