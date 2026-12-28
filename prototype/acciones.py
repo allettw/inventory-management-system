@@ -47,6 +47,12 @@ def agregar_producto(inventario, datos_producto):
     if productos_categoria:
         categoria = productos_categoria[0].categoria
 
+    if isinstance(datos_producto["costo"], bool):
+        return {
+            "exito": False,
+            "mensaje": "El costo debe ser un número válido.",
+            "codigo": None,
+        }
     try:
         costo = float(datos_producto["costo"])
     except (ValueError, TypeError):
@@ -59,6 +65,13 @@ def agregar_producto(inventario, datos_producto):
         return {
             "exito": False,
             "mensaje": "El costo no puede ser un número negativo.",
+            "codigo": None,
+        }
+
+    if isinstance(datos_producto["precio"], bool):
+        return {
+            "exito": False,
+            "mensaje": "El precio debe ser un número válido.",
             "codigo": None,
         }
     try:
@@ -75,9 +88,20 @@ def agregar_producto(inventario, datos_producto):
             "mensaje": "El precio no puede ser un número negativo.",
             "codigo": None,
         }
-    try:
-        cantidad = int(datos_producto["cantidad"])
-    except (ValueError, TypeError):
+
+    if type(datos_producto["cantidad"]) == int:
+        cantidad = datos_producto["cantidad"]
+    elif isinstance(datos_producto["cantidad"], str):
+        cantidad = datos_producto["cantidad"].strip()
+        if cantidad.isdigit():
+            cantidad = int(cantidad)
+        else:
+            return {
+                "exito": False,
+                "mensaje": "La cantidad debe ser un número válido.",
+                "codigo": None,
+            }
+    else:
         return {
             "exito": False,
             "mensaje": "La cantidad debe ser un número válido.",
@@ -89,6 +113,7 @@ def agregar_producto(inventario, datos_producto):
             "mensaje": "La cantidad no puede ser un número negativo.",
             "codigo": None,
         }
+
     codigo = inventario.generar_codigo_producto()
     producto = Producto(codigo, nombre, categoria, costo, precio, cantidad)
     if inventario.agregar_producto(producto):
