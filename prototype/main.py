@@ -1,5 +1,3 @@
-import re
-
 from clases import Producto
 from datos_prueba import crear_inventario_prueba
 from interfaz import (
