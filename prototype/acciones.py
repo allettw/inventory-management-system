@@ -247,9 +247,20 @@ def aumentar_stock(inventario, datos_stock):
         }
     codigo = datos_stock["codigo"].strip()
 
-    try:
-        cantidad = int(datos_stock["cantidad"])
-    except (ValueError, TypeError):
+    if type(datos_stock["cantidad"]) == int:
+        cantidad = datos_stock["cantidad"]
+    elif isinstance(datos_stock["cantidad"], str):
+        cantidad = datos_stock["cantidad"].strip()
+        if cantidad.isdigit():
+            cantidad = int(cantidad)
+        else:
+            return {
+                "exito": False,
+                "mensaje": "La cantidad a aumentar debe ser un número válido.",
+                "codigo": None,
+                "stock": None,
+            }
+    else:
         return {
             "exito": False,
             "mensaje": "La cantidad a aumentar debe ser un número válido.",
@@ -418,14 +429,25 @@ def consultar_inventario(inventario):
 
 
 def consultar_stock_bajo(inventario, limite):
-    try:
-        limite = int(limite)
-    except (ValueError, TypeError):
+    if type(limite) == int:
+        pass
+    elif isinstance(limite, str):
+        limite = limite.strip()
+        if limite.isdigit():
+            limite = int(limite)
+        else:
+            return {
+                "exito": False,
+                "mensaje": "El límite debe ser un número válido.",
+                "resultado": None,
+            }
+    else:
         return {
             "exito": False,
             "mensaje": "El límite debe ser un número válido.",
             "resultado": None,
         }
+
     if limite < 0:
         return {
             "exito": False,
