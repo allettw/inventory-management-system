@@ -2,10 +2,10 @@
 
 ## Documento de contexto técnico y estado del proyecto
 
-**Versión:** 1.0  
-**Fecha de actualización:** 9 de diciembre de 2026  
+**Versión:** 1.1  
+**Fecha de actualización:** 30 de diciembre de 2026  
 **Lenguaje de programación:** Python  
-**Estado:** En desarrollo — prototipo de consola  
+**Estado:** Semana 1 cerrada — prototipo de consola; inicio de Semana 2  
 **Repositorio:** `allettw/inventory-management-system`
 
 ---
@@ -46,31 +46,32 @@ Se distinguen requisitos funcionales, que describen lo que el sistema debe hacer
 
 ## 2.1 Requisitos funcionales
 
-| ID    | Requisito                                       | Estado                        |
-| ----- | ----------------------------------------------- | ----------------------------- |
-| RF-01 | Registrar productos.                            | Parcialmente implementado     |
-| RF-02 | Asignar códigos consecutivos automáticamente.   | Pendiente                     |
-| RF-03 | Consultar productos por código.                 | Implementado                  |
-| RF-04 | Consultar productos por categoría.              | Implementado                  |
-| RF-05 | Modificar información de productos.             | Parcialmente implementado     |
-| RF-06 | Eliminar productos.                             | Implementado                  |
-| RF-07 | Aumentar existencias manualmente.               | Implementado                  |
-| RF-08 | Disminuir existencias mediante ventas.          | Implementado                  |
-| RF-09 | Consultar productos con stock bajo.             | Implementado                  |
-| RF-10 | Registrar ventas de múltiples productos.        | Pendiente                     |
-| RF-11 | Calcular automáticamente el total de una venta. | Parcialmente implementado     |
-| RF-12 | Aplicar un impuesto fijo.                       | Pendiente                     |
-| RF-13 | Mantener un historial de ventas.                | Implementado de manera básica |
-| RF-14 | Generar reportes de inventario.                 | Parcialmente implementado     |
-| RF-15 | Generar reportes de ventas.                     | Parcialmente implementado     |
-| RF-16 | Permitir el uso por múltiples usuarios.         | Pendiente                     |
-| RF-17 | Integrar almacenamiento persistente.            | Pendiente                     |
-| RF-18 | Integrar funcionalidades de Excel.              | Pendiente                     |
-| RF-19 | Incorporar una interfaz gráfica.                | Pendiente                     |
+| ID    | Requisito                                       | Estado |
+| ----- | ----------------------------------------------- | ------ |
+| RF-01 | Registrar productos.                            | Implementado |
+| RF-02 | Asignar códigos consecutivos automáticamente.   | Implementado en el prototipo |
+| RF-03 | Consultar productos por código.                 | Implementado |
+| RF-04 | Consultar productos por categoría.              | Implementado |
+| RF-05 | Modificar información de productos.             | Parcialmente implementado: modificación de precio |
+| RF-06 | Eliminar productos.                             | Implementado |
+| RF-07 | Aumentar existencias manualmente.               | Implementado |
+| RF-08 | Disminuir existencias mediante ventas.          | Implementado para ventas de un producto |
+| RF-09 | Consultar productos con stock bajo.             | Implementado |
+| RF-10 | Registrar ventas de múltiples productos.        | Pendiente |
+| RF-11 | Calcular automáticamente el total de una venta. | Parcialmente implementado |
+| RF-12 | Aplicar un impuesto fijo.                       | Pendiente |
+| RF-13 | Mantener un historial de ventas.                | Implementado de manera básica en memoria |
+| RF-14 | Generar reportes de inventario.                 | Parcialmente implementado |
+| RF-15 | Generar reportes de ventas.                     | Parcialmente implementado |
+| RF-16 | Permitir el uso por múltiples usuarios.         | Pendiente |
+| RF-17 | Integrar almacenamiento persistente.            | Pendiente |
+| RF-18 | Integrar funcionalidades de Excel.              | Pendiente |
+| RF-19 | Incorporar una interfaz gráfica.                | Pendiente |
 
 ### Observaciones
 
-- La modificación de productos está limitada principalmente a la actualización del precio en el prototipo.
+- Los códigos de productos se generan consecutivamente en el prototipo; las reglas de no reutilización tras una eliminación deben seguir preservándose y verificándose.
+- La modificación de productos está limitada principalmente a la actualización del precio.
 - Las ventas actuales corresponden a un único producto por operación.
 - Los reportes disponibles son cálculos básicos realizados sobre los datos en memoria.
 - El sistema no conserva los datos después de cerrar el programa.
@@ -79,22 +80,20 @@ Se distinguen requisitos funcionales, que describen lo que el sistema debe hacer
 
 Los siguientes requisitos se desprenden de los principios de desarrollo establecidos para el proyecto.
 
-| ID     | Requisito                                                     | Estado                               |
-| ------ | ------------------------------------------------------------- | ------------------------------------ |
-| RNF-01 | Mantener una arquitectura modular.                            | En desarrollo                        |
-| RNF-02 | Separar la lógica de negocio de la interfaz.                  | En desarrollo                        |
-| RNF-03 | Utilizar programación orientada a objetos cuando corresponda. | Implementado parcialmente            |
-| RNF-04 | Mantener código legible y seguir convenciones PEP 8.          | En desarrollo                        |
-| RNF-05 | Validar las entradas del usuario.                             | Parcialmente implementado            |
-| RNF-06 | Gestionar errores de manera apropiada.                        | Parcialmente implementado            |
-| RNF-07 | Evitar estados inconsistentes del inventario.                 | Parcialmente implementado            |
-| RNF-08 | Mantener la integridad de los datos.                          | Pendiente de implementar y verificar |
-| RNF-09 | Facilitar futuras ampliaciones del sistema.                   | En desarrollo                        |
-| RNF-10 | Permitir pruebas independientes de la lógica de negocio.      | Pendiente de establecer              |
-| RNF-11 | Conservar los datos de forma persistente.                     | Pendiente                            |
-| RNF-12 | Mantener documentación técnica actualizada.                   | En desarrollo                        |
-
----
+| ID     | Requisito                                                     | Estado |
+| ------ | ------------------------------------------------------------- | ------ |
+| RNF-01 | Mantener una arquitectura modular.                            | En desarrollo |
+| RNF-02 | Separar la lógica de negocio de la interfaz.                  | Parcialmente aplicado; quedan responsabilidades de ventas en `main.py` |
+| RNF-03 | Utilizar programación orientada a objetos cuando corresponda. | Implementado parcialmente |
+| RNF-04 | Mantener código legible y seguir convenciones PEP 8.          | En desarrollo |
+| RNF-05 | Validar las entradas del usuario.                             | Validaciones principales de productos auditadas; otras áreas pendientes |
+| RNF-06 | Gestionar errores de manera apropiada.                        | Parcialmente implementado |
+| RNF-07 | Evitar estados inconsistentes del inventario.                 | Verificado en operaciones de productos probadas; ventas múltiples pendientes |
+| RNF-08 | Mantener la integridad de los datos.                          | Parcialmente verificado; falta persistencia y flujo transaccional de ventas múltiples |
+| RNF-09 | Facilitar futuras ampliaciones del sistema.                   | En desarrollo |
+| RNF-10 | Permitir pruebas independientes de la lógica de negocio.      | Las funciones de acciones se probaron de forma independiente; framework/suite permanente pendiente |
+| RNF-11 | Conservar los datos de forma persistente.                     | Pendiente |
+| RNF-12 | Mantener documentación técnica actualizada.                   | En actualización |
 
 # 3. Decisiones técnicas y justificación
 
@@ -150,6 +149,12 @@ Esto facilita las pruebas y permite reutilizar la lógica desde una futura inter
 
 Los productos de ejemplo se trasladaron a `datos_prueba.py`, evitando mantenerlos directamente dentro de `main.py`.
 
+### Capa de acciones
+
+Se creó e integró `acciones.py` para recibir la instancia de `Inventario` y los datos capturados, validar y convertir entradas, coordinar las operaciones y devolver resultados que la interfaz pueda presentar.
+
+Las funciones principales de gestión de productos reciben `inventario` como parámetro. No dependen de una instancia global.
+
 ## 3.2 Propuestas técnicas discutidas
 
 ### Base de datos SQLite
@@ -184,7 +189,7 @@ Esta propuesta debe considerarse una dirección de desarrollo, no una arquitectu
 | Integración con Excel             | Forma de integración pendiente.                                                      |
 | Framework de GUI                  | No seleccionado.                                                                     |
 | Gestión de usuarios               | Requisitos generales aceptados; roles y permisos pendientes.                         |
-| Generación de códigos             | Se desea automatizar, pero falta definir el mecanismo.                               |
+| Generación de códigos             | El prototipo genera códigos consecutivos; revisar persistencia y no reutilización en futuras etapas. |
 | Impuesto fijo                     | Falta definir tasa, base de cálculo y tratamiento del redondeo.                      |
 | Estructura definitiva de ventas   | Pendiente diseñar ventas con múltiples productos.                                    |
 | Persistencia del historial        | Pendiente definir almacenamiento y políticas de conservación.                        |
@@ -316,21 +321,36 @@ Archivo: `interfaz.py`
 Se encuentran implementadas funciones para:
 
 - Mostrar el menú principal.
-- Mostrar el submenú de búsqueda.
-- Mostrar el submenú de reportes.
+- Mostrar los submenús de búsqueda y reportes.
 - Mostrar información de un producto.
 - Mostrar listas de productos.
 - Mostrar el historial de ventas.
-- Solicitar datos para registrar productos.
-- Solicitar datos para ventas.
+- Solicitar datos para registrar productos y ventas.
+- Solicitar datos para modificar precios y aumentar existencias.
 - Solicitar criterios de búsqueda.
-- Solicitar información para modificar precios.
+- Solicitar códigos para eliminación, confirmaciones y límites de stock bajo.
 
-Las funciones de captura devuelven diccionarios con los datos ingresados.
+Las funciones de captura devuelven los datos solicitados; las conversiones y validaciones de las operaciones de productos se realizan en `acciones.py`.
 
-También se ha comenzado a estructurar la separación entre captura de información y procesamiento de operaciones.
+## 5.5 Capa de acciones
 
-## 5.5 Programa principal
+Archivo: `acciones.py`
+
+Se implementaron y probaron las siguientes funciones:
+
+- `agregar_producto()`
+- `modificar_precio()`
+- `aumentar_stock()`
+- `buscar_producto()`
+- `eliminar_producto()`
+- `consultar_inventario()`
+- `consultar_stock_bajo()`
+
+Estas funciones reciben la instancia de inventario cuando necesitan operar sobre ella, procesan los datos, aplican validaciones y devuelven diccionarios con el resultado de la operación.
+
+Las siete funciones fueron auditadas durante la Semana 1. El desarrollador reportó 86 pruebas individuales satisfactorias en total.
+
+## 5.6 Programa principal
 
 Archivo: `main.py`
 
@@ -343,18 +363,14 @@ Actualmente incluye operaciones para:
 - Modificar precios.
 - Aumentar existencias.
 - Eliminar productos.
-- Consultar productos.
-- Consultar stock bajo.
-- Registrar ventas.
+- Consultar inventario y stock bajo.
+- Registrar ventas de un producto por operación.
 - Consultar historial.
 - Generar reportes.
-- Salir del programa.
 
-Sin embargo, el archivo todavía concentra buena parte de la lógica de aplicación y de las interacciones con el usuario.
+Las opciones del menú fueron probadas manualmente por el desarrollador y se reportó que funcionaron correctamente.
 
-La refactorización hacia `acciones.py` no está completada.
-
----
+La separación de responsabilidades está aplicada en las operaciones principales de productos. Sin embargo, la opción de ventas todavía realiza conversiones y validaciones directamente en `main.py`, y algunas consultas de reportes llaman directamente a métodos de `Inventario`. Estos puntos pueden revisarse en etapas posteriores, sin ampliar innecesariamente el alcance de la Semana 1.
 
 # 6. Problemas encontrados y soluciones aplicadas
 
@@ -364,7 +380,7 @@ La refactorización hacia `acciones.py` no está completada.
 
 **Solución acordada:** trasladar las funciones correspondientes a `interfaz.py` y `acciones.py`, manteniendo `main.py` como coordinador.
 
-**Estado:** parcialmente resuelto.
+**Estado:** parcialmente resuelto. Las operaciones principales de productos se coordinan mediante `acciones.py`; la opción de ventas aún contiene validaciones y conversiones en `main.py`.
 
 ## 6.2 Datos de prueba dentro del programa principal
 
@@ -384,17 +400,17 @@ La refactorización hacia `acciones.py` no está completada.
 
 ## 6.4 Validación de datos
 
-**Problema:** las entradas del usuario se reciben inicialmente como cadenas y deben convertirse a los tipos correspondientes.
+Las entradas capturadas desde la consola requieren conversión y validación antes de ejecutar operaciones.
 
-En el prototipo ya existen algunas conversiones y validaciones en `main.py`.
+Durante la Semana 1 se concentraron en `acciones.py` las validaciones principales de registro, modificación de precio, aumento de stock, búsqueda, eliminación y consultas de inventario.
 
-Por ejemplo, el registro de productos verifica que costo, precio y cantidad no sean negativos.
+Se identificaron y corrigieron conversiones permisivas que aceptaban valores no deseados, como booleanos convertidos a números y valores `float` truncados mediante `int()` en las cantidades de stock y límites de consulta.
 
-También existen validaciones para cantidades enteras en operaciones de stock y ventas.
+Las funciones auditadas rechazaron los casos inválidos probados y se comprobó que las operaciones inválidas seleccionadas no modificaran el inventario.
 
-**Limitación identificada:** las validaciones están distribuidas en diferentes partes del programa y no existe todavía una estrategia centralizada.
+**Limitación pendiente:** la opción de ventas de `main.py` todavía contiene conversiones y validaciones propias. La estrategia de validación deberá completarse al rediseñar el flujo de ventas múltiples.
 
-**Próxima dirección:** trasladar el procesamiento y validación correspondiente a `acciones.py`.
+**Estado:** validaciones principales de gestión de productos auditadas; validación integral del sistema pendiente.
 
 ## 6.5 Repetición de datos durante errores de entrada
 
@@ -426,153 +442,96 @@ No se identificó una base de datos ni un mecanismo de persistencia en los archi
 
 ## 7.1 Estructura de archivos revisada
 
-Los archivos disponibles en el Proyecto son:
+La estructura de trabajo del prototipo se encuentra dentro de `prototype/`:
 
 ```text
-Inventory Management System/
-│
-├── README.md
-├── clases.py
-├── datos_prueba.py
-├── interfaz.py
-└── main.py
+inventory-management-system/
+└── prototype/
+    ├── acciones.py
+    ├── clases.py
+    ├── datos_prueba.py
+    ├── interfaz.py
+    └── main.py
 ```
 
-La estructura anterior representa los archivos revisados en el Proyecto, no necesariamente el árbol completo del repositorio de GitHub.
-
-En el historial se identificó una carpeta `prototype/` que contiene los módulos del prototipo. La ubicación exacta de los archivos subidos actualmente respecto al repositorio debe verificarse antes de realizar cambios.
+Esta estructura corresponde a los módulos del prototipo revisados durante la Semana 1. No representa necesariamente todos los archivos del repositorio.
 
 ## 7.2 Resumen por componente
 
-| Componente                    | Estado                                                       |
-| ----------------------------- | ------------------------------------------------------------ |
-| `Producto`                    | Implementado                                                 |
-| `Inventario`                  | Implementado en versión básica                               |
-| `datos_prueba.py`             | Implementado                                                 |
-| `interfaz.py`                 | Parcialmente implementado                                    |
-| `acciones.py`                 | No implementado en los archivos revisados                    |
-| `main.py`                     | Funcionalidad de consola presente; refactorización pendiente |
-| Base de datos                 | No implementada                                              |
-| Integración Excel             | No implementada                                              |
-| GUI                           | No implementada                                              |
-| Pruebas automatizadas         | No identificadas                                             |
-| Documentación técnica central | Pendiente de establecer                                      |
+| Componente | Estado |
+|---|---|
+| `Producto` | Implementado |
+| `Inventario` | Implementado en versión básica |
+| `datos_prueba.py` | Implementado |
+| `interfaz.py` | Implementado para el flujo de consola actual |
+| `acciones.py` | Implementado para las operaciones principales de productos e inventario |
+| `main.py` | Menú de consola funcional; la venta conserva validaciones en el programa principal |
+| Base de datos | No implementada |
+| Integración Excel | No implementada |
+| GUI | No implementada |
+| Suite automatizada permanente | No establecida; se ejecutaron pruebas manuales y bloques de prueba |
+| Documentación técnica central | En actualización |
 
 ## 7.3 Discrepancias entre README y código
 
-El README actual declara como funcionalidades disponibles:
+El README declara funcionalidades como registro y gestión de productos, control de inventario, búsqueda, ventas, historial y reportes. Deben comunicarse sus límites actuales:
 
-- Registro y gestión de productos.
-- Control de inventario.
-- Búsqueda por código y categoría.
-- Registro de ventas.
-- Historial de ventas.
-- Reportes básicos.
-
-Estas declaraciones representan el alcance anunciado, pero deben interpretarse con cuidado:
-
-1. El registro de productos existe, aunque los códigos todavía se introducen manualmente.
-2. El control de inventario existe, pero no tiene persistencia.
+1. El registro de productos genera códigos consecutivos en el prototipo.
+2. El control de inventario y las ventas operan sobre datos en memoria, sin persistencia.
 3. La búsqueda por código y categoría está implementada.
-4. Las ventas existen, pero son individuales por producto.
-5. El historial existe en memoria, pero desaparece al cerrar el programa.
-6. Los reportes existen como cálculos básicos.
+4. Las ventas procesan un único producto por operación.
+5. El historial existe en memoria y desaparece al cerrar el programa.
+6. Los reportes disponibles son cálculos básicos.
 
-Por tanto, el README debería actualizarse cuando se consolide el estado funcional, para no dar a entender que el sistema tiene características que todavía no posee.
+El README deberá revisarse para describir estos límites con precisión y evitar sugerir que ya existen ventas múltiples, impuestos configurados o almacenamiento persistente.
 
 ## 7.4 Diagnóstico general
 
-El proyecto se encuentra en una etapa de transición entre un prototipo funcional de consola y una aplicación organizada por responsabilidades.
+Al cierre de la Semana 1, el prototipo de consola cuenta con una capa de acciones para las operaciones principales de gestión de productos. Las siete funciones fueron auditadas y las pruebas individuales y de integración reportadas fueron satisfactorias.
 
-La lógica básica de productos e inventario ya existe.
+La siguiente etapa se concentra en el flujo de ventas: pasar de ventas de un producto por operación a ventas con varios productos, definir el modelo de datos de la venta y garantizar que la validación, el registro y la actualización de existencias se realicen de forma coherente.
 
-El principal trabajo inmediato no consiste en agregar funcionalidades avanzadas, sino en terminar la reorganización del prototipo, establecer límites claros entre los módulos y verificar que las operaciones actuales continúen funcionando.
-
----
+La persistencia, la GUI, Excel y la selección de tecnología de almacenamiento siguen pendientes. No deben describirse como implementadas.
 
 # 8. Próximas tareas acordadas
 
-El orden de trabajo establecido durante la conversación anterior es el siguiente.
+## Semana 1 — Cerrada
 
-## Fase 1. Finalizar la reorganización del prototipo
+Se completó la auditoría de las siete funciones principales de `acciones.py`, se ejecutaron pruebas de integración y se verificó manualmente el menú de consola, incluyendo ventas, historial y reportes.
 
-### Tarea 1. Terminar `interfaz.py`
+El desarrollador confirmó que realizó los commits correspondientes a las correcciones de validación en `acciones.py` y a la eliminación de una importación no utilizada en `main.py`. No se registra un `push` como confirmado.
 
-Continuar organizando las funciones de captura y presentación.
+## Semana 2 — Ventas e integridad del inventario
 
-La función `solicitar_datos_precio()` ya tiene una estructura aceptada:
+**Objetivo:** completar el flujo de ventas y asegurar que las operaciones actualicen correctamente las existencias y los registros.
 
-```python
-def solicitar_datos_precio():
-    codigo = input("Ingrese el código del producto: ")
-    precio_nuevo = input("Ingrese el nuevo precio del producto: ")
+Trabajo previsto:
 
-    return {
-        "codigo": codigo,
-        "precio": precio_nuevo
-    }
-```
+1. Revisar el modelo actual de ventas y el historial.
+2. Definir cómo representar una venta que contiene varios productos.
+3. Implementar el registro de múltiples productos dentro de una misma venta.
+4. Validar códigos, cantidades y disponibilidad de existencias antes de confirmar la venta.
+5. Evitar ventas con cantidades inválidas o superiores al stock disponible.
+6. Actualizar las existencias después de una venta válida.
+7. Calcular subtotales, impuestos fijos y total de la venta según las reglas del negocio.
+8. Registrar la venta en el historial.
+9. Probar ventas válidas, productos inexistentes, cantidades inválidas, stock insuficiente y ventas con varios productos.
 
-Su responsabilidad es solicitar los datos y devolverlos, sin realizar conversiones ni aplicar reglas de negocio.
+### Criterio de cierre
 
-También existe `solicitar_dato_busqueda(opcion_submenu)`, que permite solicitar el código o la categoría según la opción seleccionada.
+Una venta con varios productos debe poder procesarse de forma coherente: validar todos los datos, calcular el total, registrar la operación y actualizar el inventario sin dejar estados parciales o inconsistentes.
 
-### Tarea 2. Crear `acciones.py`
+### Primer paso recomendado
 
-Este módulo será responsable de procesar los datos recibidos desde la interfaz y coordinar las operaciones con las clases del dominio.
+Inspeccionar en `clases.py` la implementación actual de `Inventario.vender_producto()` y `mostrar_historial()`, además de revisar cómo `main.py` construye y procesa los datos de venta. No asumir que el modelo actual ya soporta múltiples productos ni modificarlo antes de comprender su contrato.
 
-Entre sus responsabilidades previstas:
+## Pendientes posteriores
 
-- Convertir los datos a los tipos correspondientes.
-- Validar las entradas.
-- Buscar los productos necesarios.
-- Ejecutar las operaciones del inventario.
-- Interpretar los resultados.
-- Devolver información que la interfaz pueda presentar.
-
-La implementación debe realizarse de manera incremental.
-
-### Tarea 3. Limpiar `main.py`
-
-Una vez implementadas las acciones:
-
-- Reducir la lógica de negocio presente en `main.py`.
-- Utilizar las funciones de `interfaz.py`.
-- Coordinar las operaciones mediante `acciones.py`.
-- Mantener el ciclo principal y la navegación de menús.
-
-### Tarea 4. Probar el prototipo
-
-Comprobar que las operaciones anteriores continúen funcionando después de la refactorización.
-
-No se debe considerar completada la reorganización únicamente porque los archivos estén separados.
-
-Es necesario verificar el comportamiento del programa.
-
-## Fase 2. Fortalecer la calidad del prototipo
-
-Después de terminar la reorganización:
-
-- Revisar las validaciones.
-- Mejorar los mensajes de error.
-- Evitar solicitudes repetidas de información válida.
-- Revisar los casos límite de las operaciones de inventario.
-- Incorporar pruebas unitarias para la lógica de negocio.
-
-## Fase 3. Definir la arquitectura de la siguiente versión
-
-Una vez estabilizado el prototipo:
-
-- Evaluar y seleccionar el mecanismo de almacenamiento.
-- Diseñar el modelo de ventas con múltiples productos.
-- Definir la aplicación de impuestos.
-- Diseñar la gestión de usuarios y permisos.
-- Formalizar las reglas de negocio.
-- Planificar la futura interfaz gráfica.
-
-Estas tareas no deben adelantarse sin comprender y estabilizar la implementación actual.
-
----
+- Definir formalmente la tasa, base de cálculo y redondeo del impuesto fijo.
+- Decidir el mecanismo de persistencia y su relación con la integración de Excel.
+- Diseñar y desarrollar la GUI sin duplicar la lógica de negocio.
+- Establecer una suite de pruebas automatizadas persistente.
+- Revisar la separación de responsabilidades en la opción de ventas y los reportes.
 
 # 9. Registro de decisiones y asuntos abiertos
 
@@ -585,16 +544,16 @@ Esta tabla sirve como referencia para evitar confundir propuestas con acuerdos d
 | Prototipo de consola             | Confirmado           | Etapa inicial del desarrollo.                      |
 | Separación de interfaz y dominio | Confirmado           | Principio arquitectónico.                          |
 | `datos_prueba.py`                | Confirmado           | Separación de datos de prueba realizada.           |
-| `acciones.py`                    | Confirmado           | Módulo previsto para completar la refactorización. |
+| `acciones.py`                    | Confirmado           | Implementado para las operaciones principales de productos e inventario. |
 | SQLite                           | Propuesto            | Falta decisión definitiva.                         |
 | Excel                            | Requisito de alcance | Falta definir su función concreta.                 |
 | Ventas múltiples                 | Requisito aceptado   | Falta implementación.                              |
 | Impuesto fijo                    | Requisito aceptado   | Falta especificación detallada.                    |
 | Usuarios múltiples               | Requisito aceptado   | Falta definir roles y permisos.                    |
-| Códigos consecutivos             | Requisito previsto   | Falta implementación.                              |
+| Códigos consecutivos             | Implementado         | El prototipo genera códigos consecutivos; mantener la regla de no reutilización. |
 | GUI                              | Objetivo futuro      | Tecnología pendiente.                              |
 | Persistencia                     | Objetivo futuro      | Mecanismo pendiente.                               |
-| Pruebas automatizadas            | Necesidad de calidad | Estrategia pendiente.                              |
+| Pruebas automatizadas            | Pendiente            | Se ejecutaron bloques de prueba y pruebas manuales; falta una suite permanente. |
 
 ---
 
@@ -617,30 +576,38 @@ Los cambios deben preservar la funcionalidad existente, salvo que exista una raz
 
 # 11. Punto de reanudación oficial
 
-**Último punto de trabajo identificado: refactorización de `interfaz.py`.**
+**Estado al 30 de diciembre de 2026: Semana 1 cerrada; siguiente etapa, Semana 2 — Ventas e integridad del inventario.**
 
-La última función revisada y aceptada fue `solicitar_datos_precio()`, cuya responsabilidad consiste en solicitar el código del producto y el nuevo precio, devolviendo ambos valores en un diccionario.
+La Semana 1 completó la capa de acciones para gestión de productos e inventario. Se auditaron:
 
-La conversión numérica y las validaciones deben realizarse posteriormente en `acciones.py`.
+- `agregar_producto()`
+- `modificar_precio()`
+- `aumentar_stock()`
+- `buscar_producto()`
+- `eliminar_producto()`
+- `consultar_inventario()`
+- `consultar_stock_bajo()`
 
-También se implementó `solicitar_dato_busqueda(opcion_submenu)` para centralizar la captura de los criterios de búsqueda.
+El desarrollador reportó 86 pruebas individuales satisfactorias, pruebas de integración del ciclo de vida de un producto, tres pruebas de integridad ante operaciones inválidas y pruebas manuales satisfactorias de las opciones del menú.
 
 ## Siguiente paso
 
-Continuar revisando y completando `interfaz.py` antes de comenzar con `acciones.py`.
+Comenzar la Semana 2 inspeccionando el modelo actual de ventas:
 
-No comenzar todavía la implementación de SQLite, Excel, GUI ni ventas múltiples.
+1. Revisar `Inventario.vender_producto()` en `clases.py`.
+2. Revisar `Inventario.mostrar_historial()` y la estructura actual de cada registro.
+3. Revisar cómo `solicitar_datos_venta()` entrega los datos y cómo `main.py` los procesa.
+4. Identificar qué partes pueden reutilizarse y qué cambios requiere una venta con múltiples productos.
+5. Antes de implementar, definir el contrato de datos de una venta y las reglas para validar todos los productos y cantidades.
 
-Primero debe finalizarse y probarse la separación de responsabilidades del prototipo actual.
-
----
+**Restricciones importantes:** no asumir que las ventas múltiples o los impuestos ya están implementados. No modificar el código antes de inspeccionar las implementaciones actuales. La venta debe validar todos sus componentes antes de modificar existencias o registrar el historial, para evitar estados parciales.
 
 # 12. Consideraciones sobre este documento
 
-Este documento representa el estado del proyecto al 9 de diciembre de 2026, según:
+Este documento representa el estado del proyecto al 30 de diciembre de 2026, según:
 
 - El historial disponible de la conversación `inventory-management-system`.
-- Los archivos README.md, clases.py, datos_prueba.py, interfaz.py y main.py disponibles en el Proyecto.
+- Los archivos de contexto y código compartidos durante el desarrollo, junto con las pruebas reportadas por el desarrollador.
 - Los acuerdos y decisiones recuperados de conversaciones anteriores.
 
 Las funcionalidades se clasifican según la evidencia disponible. Una propuesta no se considera una decisión definitiva y una funcionalidad discutida no se considera implementada sin evidencia en el código.
