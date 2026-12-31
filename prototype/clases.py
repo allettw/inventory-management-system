@@ -1,11 +1,19 @@
+from decimal import Decimal, ROUND_HALF_UP
+from datetime import datetime
+from re import sub
+
+
 class Producto:
-    def __init__(self, codigo, nombre, categoria, costo, precio, cantidad):
+    def __init__(
+        self, codigo, nombre, categoria, costo, precio, cantidad, tasa_impuesto
+    ):
         self.codigo = codigo
         self.nombre = nombre
         self.categoria = categoria
         self.costo = costo
         self.precio = precio
         self.cantidad = cantidad
+        self.tasa_impuesto = tasa_impuesto
 
     def mostrar_informacion(self):
         return {
@@ -15,6 +23,7 @@ class Producto:
             "costo": self.costo,
             "precio": self.precio,
             "cantidad": self.cantidad,
+            "tasa_impuesto": self.tasa_impuesto,
         }
 
     def actualizar_precio(self, nuevo_precio):
@@ -24,13 +33,13 @@ class Producto:
         return False
 
     def aumentar_stock(self, cantidad):
-        if cantidad > 0:
+        if type(cantidad) is int and cantidad > 0:
             self.cantidad += cantidad
             return True
         return False
 
     def disminuir_stock(self, cantidad):
-        if cantidad > 0 and cantidad <= self.cantidad:
+        if type(cantidad) is int and cantidad > 0 and cantidad <= self.cantidad:
             self.cantidad -= cantidad
             return True
         return False
@@ -45,6 +54,7 @@ class Inventario:
         self.productos = []
         self.historial_ventas = []
         self._ultimo_codigo = 0
+        self._ultima_venta_id = 0
 
     def agregar_producto(self, producto):
         if isinstance(producto, Producto):
@@ -172,3 +182,85 @@ class Inventario:
     def generar_codigo_producto(self):
         self._ultimo_codigo += 1
         return str(self._ultimo_codigo).zfill(3)
+
+    def registrar_venta(self, productos, cliente=None):
+        if not productos:
+            return None
+        productos_preparados = []
+        for item in productos:
+            codigo = item["codigo"]
+            cantidad = item["cantidad"]
+            if type(cantidad) is not int or cantidad <= 0:
+                return None
+            producto = self.buscar_producto(codigo)
+            if producto is None:
+                return None
+            if producto.cantidad < cantidad:
+                return None
+            productos_preparados.append((producto, cantidad))
+
+        detalles_venta = []
+        subtotal = Decimal("0")
+        impuesto = Decimal("0")
+        for producto, cantidad in productos_preparados:
+            precio_unitario = Decimal(str(producto.precio))
+            impuesto_unitario = (precio_unitario * producto.tasa_impuesto).quantize(
+                Decimal("1"), rounding=ROUND_HALF_UP
+            )
+            total_unitario = precio_unitario + impuesto_unitario
+            subtotal += precio_unitario * cantidad
+            impuesto += impuesto_unitario * cantidad
+            detalles_venta.append(
+                {
+                    "codigo": producto.codigo,
+                    "nombre": producto.nombre,
+                    "cantidad": cantidad,
+                    "precio_unitario": precio_unitario,
+                    "impuesto_unitario": impuesto_unitario,
+                    "total_unitario": total_unitario,
+                }
+            )
+        total = subtotal + impuesto
+        identificador = f"V{self._ultima_venta_id + 1:03d}"
+        venta = {
+            "id_venta": identificador,
+            "fecha_hora": datetime.now(),
+            "cliente": cliente,
+            "productos": detalles_venta,
+            "subtotal": subtotal,
+            "impuesto": impuesto,
+            "total": total,
+        }
+
+        productos_descontados = []
+        for producto, cantidad in productos_preparados:
+            if producto.disminuir_stock(cantidad):
+                productos_descontados.append((producto, cantidad))
+            else:
+                productos_no_restaurados = []
+                for producto_descontado, cantidad_descontada in productos_descontados:
+                    if not producto_descontado.aumentar_stock(cantidad_descontada):
+                        productos_no_restaurados.append(producto_descontado.codigo)
+
+                if productos_no_restaurados:
+                    raise RuntimeError(
+                        f"No fue posible restaurar el stock de los productos: "
+                        f"{productos_no_restaurados}"
+                    )
+                return None
+        try:
+            self.historial_ventas.append(venta)
+        except Exception:
+            productos_no_restaurados = []
+            for producto_descontado, cantidad_descontada in productos_descontados:
+                if not producto_descontado.aumentar_stock(cantidad_descontada):
+                    productos_no_restaurados.append(producto_descontado.codigo)
+
+            if productos_no_restaurados:
+                raise RuntimeError(
+                    f"No fue posible restaurar el stock de los productos: "
+                    f"{productos_no_restaurados}"
+                )
+            raise
+        self._ultima_venta_id += 1
+        return venta
