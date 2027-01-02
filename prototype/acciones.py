@@ -468,3 +468,146 @@ def consultar_stock_bajo(inventario, limite):
                 "mensaje": "No hay productos con un stock menor o igual al límite ingresado.",
                 "resultado": productos,
             }
+
+
+def registrar_venta(inventario, datos_venta):
+    if not isinstance(datos_venta, dict):
+        return {
+            "exito": False,
+            "mensaje": "Los datos de la venta tienen un formato inválido.",
+            "venta": None,
+        }
+
+    claves_obligatorias = {"productos"}
+    claves_recibidas = set(datos_venta)
+    if not claves_obligatorias.issubset(claves_recibidas):
+        return {
+            "exito": False,
+            "mensaje": "No se cuenta con todos los datos necesarios para registrar la venta.",
+            "venta": None,
+        }
+
+    if not isinstance(datos_venta["productos"], list):
+        return {
+            "exito": False,
+            "mensaje": "El formato de los productos debe ser una lista.",
+            "venta": None,
+        }
+
+    if not datos_venta["productos"]:
+        return {
+            "exito": False,
+            "mensaje": "La lista de productos está vacía.",
+            "venta": None,
+        }
+
+    productos_normalizados = []
+    claves_obligatorias_productos = {"codigo", "cantidad"}
+    for producto in datos_venta["productos"]:
+        if not isinstance(producto, dict):
+            return {
+                "exito": False,
+                "mensaje": "Los elementos de la lista productos deben ser diccionarios.",
+                "venta": None,
+            }
+        claves_recibidas_productos = set(producto)
+        if not claves_obligatorias_productos.issubset(claves_recibidas_productos):
+            return {
+                "exito": False,
+                "mensaje": "No se cuenta con todos los datos necesarios de los productos para registrar la venta.",
+                "venta": None,
+            }
+
+        if not isinstance(producto["codigo"], str):
+            return {
+                "exito": False,
+                "mensaje": "El código debe ser una cadena de texto.",
+                "venta": None,
+            }
+        codigo = producto["codigo"].strip()
+        if not codigo:
+            return {
+                "exito": False,
+                "mensaje": "El código del producto no puede estar vacío.",
+                "venta": None,
+            }
+        if not codigo.isdigit():
+            return {
+                "exito": False,
+                "mensaje": "El código del producto debe contener únicamente dígitos.",
+                "venta": None,
+            }
+        if len(codigo) < 3:
+            return {
+                "exito": False,
+                "mensaje": "El código debe tener al menos tres caracteres.",
+                "venta": None,
+            }
+
+        if type(producto["cantidad"]) is int:
+            cantidad = producto["cantidad"]
+        elif isinstance(producto["cantidad"], str):
+            cantidad = producto["cantidad"].strip()
+            if cantidad.isdecimal():
+                cantidad = int(cantidad)
+            else:
+                return {
+                    "exito": False,
+                    "mensaje": "La cantidad a vender debe ser un número válido.",
+                    "venta": None,
+                }
+        else:
+            return {
+                "exito": False,
+                "mensaje": "La cantidad a vender debe ser un número válido.",
+                "venta": None,
+            }
+        if cantidad <= 0:
+            return {
+                "exito": False,
+                "mensaje": "La cantidad a vender debe ser un número positivo.",
+                "venta": None,
+            }
+        productos_normalizados.append({"codigo": codigo, "cantidad": cantidad})
+
+    cantidades_por_codigo = {}
+    for producto in productos_normalizados:
+        codigo = producto["codigo"]
+        cantidad = producto["cantidad"]
+        if codigo in cantidades_por_codigo:
+            cantidades_por_codigo[codigo] += cantidad
+        else:
+            cantidades_por_codigo[codigo] = cantidad
+
+    productos_consolidados = []
+    for codigo, cantidad in cantidades_por_codigo.items():
+        productos_consolidados.append({"codigo": codigo, "cantidad": cantidad})
+
+    cliente = datos_venta.get("cliente")
+    if cliente is not None:
+        if not isinstance(cliente, str):
+            return {
+                "exito": False,
+                "mensaje": "El nombre del cliente debe ser una cadena de texto.",
+                "venta": None,
+            }
+        cliente = cliente.strip()
+        if not cliente:
+            return {
+                "exito": False,
+                "mensaje": "El nombre del cliente no puede contener únicamente espacios en blanco.",
+                "venta": None,
+            }
+
+    venta = inventario.registrar_venta(productos_consolidados, cliente)
+    if venta is None:
+        return {
+            "exito": False,
+            "mensaje": "No se logró registrar la venta.",
+            "venta": None,
+        }
+    return {
+        "exito": True,
+        "mensaje": "Venta registrada correctamente.",
+        "venta": venta,
+    }
