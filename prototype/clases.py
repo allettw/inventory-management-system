@@ -26,6 +26,8 @@ class Producto:
         }
 
     def actualizar_precio(self, nuevo_precio):
+        if type(nuevo_precio) is bool:
+            return False
         if nuevo_precio >= 0:
             self.precio = nuevo_precio
             return True
@@ -110,34 +112,14 @@ class Inventario:
             valor += costo_total
         return valor
 
-    def vender_producto(self, codigo, cantidad):
-        producto = self.buscar_producto(codigo)
-        if producto is not None:
-            if cantidad > 0 and cantidad <= producto.cantidad:
-                if producto.disminuir_stock(cantidad):
-                    total_venta = producto.precio * cantidad
-                    reporte_venta = {
-                        "codigo": producto.codigo,
-                        "nombre": producto.nombre,
-                        "cantidad": cantidad,
-                        "precio": producto.precio,
-                        "total": total_venta,
-                    }
-                    self.historial_ventas.append(reporte_venta)
-                    return reporte_venta
-        return None
-
     def mostrar_historial(self):
         return self.historial_ventas
 
     def calcular_ingresos_totales(self):
-        ingresos_totales = 0
-        if self.historial_ventas != []:
-            for venta in self.historial_ventas:
-                ingresos_totales += venta["total"]
-            return ingresos_totales
-        else:
-            return 0
+        ingresos_totales = Decimal("0")
+        for venta in self.historial_ventas:
+            ingresos_totales += venta["total"]
+        return ingresos_totales
 
     def producto_mayor_stock(self):
         cantidad_mayor = -1
@@ -232,21 +214,41 @@ class Inventario:
         }
 
         productos_descontados = []
-        for producto, cantidad in productos_preparados:
-            if producto.disminuir_stock(cantidad):
-                productos_descontados.append((producto, cantidad))
-            else:
-                productos_no_restaurados = []
-                for producto_descontado, cantidad_descontada in productos_descontados:
-                    if not producto_descontado.aumentar_stock(cantidad_descontada):
-                        productos_no_restaurados.append(producto_descontado.codigo)
+        try:
+            for producto, cantidad in productos_preparados:
+                if producto.disminuir_stock(cantidad):
+                    productos_descontados.append((producto, cantidad))
+                else:
+                    productos_no_restaurados = []
 
-                if productos_no_restaurados:
-                    raise RuntimeError(
-                        f"No fue posible restaurar el stock de los productos: "
-                        f"{productos_no_restaurados}"
-                    )
-                return None
+                    for (
+                        producto_descontado,
+                        cantidad_descontada,
+                    ) in productos_descontados:
+                        if not producto_descontado.aumentar_stock(cantidad_descontada):
+                            productos_no_restaurados.append(producto_descontado.codigo)
+
+                    if productos_no_restaurados:
+                        raise RuntimeError(
+                            f"No fue posible restaurar el stock de los productos: "
+                            f"{productos_no_restaurados}"
+                        )
+
+                    return None
+
+        except Exception:
+            productos_no_restaurados = []
+            for producto_descontado, cantidad_descontada in productos_descontados:
+                if not producto_descontado.aumentar_stock(cantidad_descontada):
+                    productos_no_restaurados.append(producto_descontado.codigo)
+
+            if productos_no_restaurados:
+                raise RuntimeError(
+                    f"No fue posible restaurar el stock de los productos: "
+                    f"{productos_no_restaurados}"
+                )
+
+            raise
         try:
             self.historial_ventas.append(venta)
         except Exception:

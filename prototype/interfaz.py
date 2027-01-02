@@ -67,15 +67,30 @@ def mostrar_lista_productos(productos):
 
 def mostrar_historial_ventas(historial):
     if historial:
-        for i, venta in enumerate(historial, start=1):
+        for venta in historial:
             print(f"""
-{i}.
-Código: {venta["codigo"]}
-Nombre: {venta["nombre"]}
-Cantidad: {venta["cantidad"]}
-Precio: {venta["precio"]}
-Total: {venta["total"]}
+Identificador: {venta["id_venta"]}
+Fecha y hora: {venta["fecha_hora"]}
                 """)
+            if venta["cliente"] is not None:
+                print(f"""
+Cliente: {venta["cliente"]}
+                """)
+            for detalles in venta["productos"]:
+                print(f"""
+Codigo: {detalles["codigo"]}
+Nombre: {detalles["nombre"]}
+Cantidad: {detalles["cantidad"]}
+Precio unitario: {detalles["precio_unitario"]}
+Impuesto unitario: {detalles["impuesto_unitario"]}
+Total unitario: {detalles["total_unitario"]}
+                """)
+            print(f"""
+Subtotal: {venta["subtotal"]}
+Impuesto: {venta["impuesto"]}
+Total: {venta["total"]}
+            """)
+
     else:
         print("No hay ventas registradas")
 
@@ -99,9 +114,22 @@ def solicitar_datos_producto():
 
 
 def solicitar_datos_venta():
-    codigo = input("Ingrese el código del producto que desea vender: ")
-    cantidad_venta = input("Ingrese la cantidad a vender: ")
-    return {"codigo": codigo, "cantidad": cantidad_venta}
+    productos = []
+    while True:
+        codigo = input("Ingrese el código del producto que desea vender: ")
+        cantidad_venta = input("Ingrese la cantidad a vender: ")
+        productos.append({"codigo": codigo, "cantidad": cantidad_venta})
+        seleccion = input(
+            "Ingrese 'S' si desea agregar otro producto, otra tecla en caso contrario: "
+        )
+        if seleccion.strip().upper() != "S":
+            break
+    cliente = input(
+        "Ingrese el nombre del cliente si desea registrarlo, en caso contrario presione ENTER: "
+    )
+    if cliente == "":
+        cliente = None
+    return {"productos": productos, "cliente": cliente}
 
 
 def solicitar_dato_busqueda(opcion_submenu):
