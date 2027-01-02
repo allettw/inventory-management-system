@@ -1,4 +1,5 @@
 from clases import Producto
+from decimal import Decimal
 
 
 def agregar_producto(inventario, datos_producto):
@@ -8,7 +9,14 @@ def agregar_producto(inventario, datos_producto):
             "mensaje": "Los datos del producto tienen un formato inválido.",
             "codigo": None,
         }
-    claves_obligatorias = {"nombre", "categoria", "costo", "precio", "cantidad"}
+    claves_obligatorias = {
+        "nombre",
+        "categoria",
+        "costo",
+        "precio",
+        "cantidad",
+        "tasa_impuesto",
+    }
     claves_recibidas = set(datos_producto)
     if not claves_obligatorias.issubset(claves_recibidas):
         return {
@@ -114,8 +122,34 @@ def agregar_producto(inventario, datos_producto):
             "codigo": None,
         }
 
+    if not isinstance(datos_producto["tasa_impuesto"], str):
+        return {
+            "exito": False,
+            "mensaje": "La tasa de impuesto debe ser una cadena de texto.",
+            "codigo": None,
+        }
+    tasa_impuesto = datos_producto["tasa_impuesto"].strip()
+    if not tasa_impuesto:
+        return {
+            "exito": False,
+            "mensaje": "La tasa de impuesto no puede estar vacía.",
+            "codigo": None,
+        }
+    if tasa_impuesto == "1":
+        tasa_impuesto = Decimal("0.01")
+    elif tasa_impuesto == "2":
+        tasa_impuesto = Decimal("0.13")
+    else:
+        return {
+            "exito": False,
+            "mensaje": "La opción de tasa de impuesto ingresada no es válida.",
+            "codigo": None,
+        }
+
     codigo = inventario.generar_codigo_producto()
-    producto = Producto(codigo, nombre, categoria, costo, precio, cantidad)
+    producto = Producto(
+        codigo, nombre, categoria, costo, precio, cantidad, tasa_impuesto
+    )
     if inventario.agregar_producto(producto):
         return {
             "exito": True,

@@ -40,13 +40,23 @@ def mostrar_submenu_reportes():
           """)
 
 
+def solicitar_tasa_impuesto():
+    print("""
+====== TASA DE IMPUESTO ======
+
+1. 1% - Bolsas de basura y papel higiénico
+2. 13% - Otros productos
+""")
+    return input("Seleccione la tasa de impuesto: ")
+
+
 def solicitar_opcion_menu():
     return input("Ingrese el número de la opción que desea seleccionar: ")
 
 
 def mostrar_informacion_producto(info_producto):
     print(f"""
-Código: {info_producto["codigo"]} | Nombre: {info_producto["nombre"]} | Categoría: {info_producto["categoria"]} | Costo: {info_producto["costo"]} | Precio: {info_producto["precio"]} | Cantidad: {info_producto["cantidad"]}
+Código: {info_producto["codigo"]} | Nombre: {info_producto["nombre"]} | Categoría: {info_producto["categoria"]} | Costo: {info_producto["costo"]} | Precio: {info_producto["precio"]} | Cantidad: {info_producto["cantidad"]} | Tasa de impuesto: {info_producto["tasa_impuesto"] * 100:g}%
           """)
 
 
@@ -76,12 +86,15 @@ def solicitar_datos_producto():
     costo = input("Ingrese el costo del producto: ")
     precio = input("Ingrese el precio del producto: ")
     cantidad = input("Ingrese la cantidad del producto: ")
+    tasa_impuesto = solicitar_tasa_impuesto()
+
     return {
         "nombre": nombre,
         "categoria": categoria,
         "costo": costo,
         "precio": precio,
         "cantidad": cantidad,
+        "tasa_impuesto": tasa_impuesto,
     }
 
 
